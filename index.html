@@ -49,10 +49,13 @@ a { color: inherit; text-decoration: none; }
 
 button, a, summary { -webkit-tap-highlight-color: transparent; }
 
-a:focus-visible, summary:focus-visible {
+:focus-visible {
   outline: 3px solid var(--pink);
   outline-offset: 4px;
 }
+
+.skip-link { position: absolute; left: 1rem; top: 0; transform: translateY(-150%); }
+.skip-link:focus { transform: none; z-index: 2; background: var(--bg); padding: .6rem 1rem; }
 
 .wrap {
   width: min(1120px, 92%);
@@ -434,6 +437,7 @@ footer {
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header>
   <div class="wrap nav">
@@ -449,11 +453,10 @@ footer {
 </header>
 
 <div class="banner" id="announcement">
-  Black Friday Offers — Ends December 4 |
-  Next Live Class: December 7, 2026
+  Join the Priority Waitlist for Upcoming Programs
 </div>
 
-<main>
+<main id="main-content" tabindex="-1">
 
 <!-- HERO -->
 
@@ -549,10 +552,7 @@ footer {
           market application throughout the course.
         </p>
 
-        <p id="cohortDetails">
-          <strong>Starts December 7, 2026</strong><br>
-          9 PM EST / 6 PM PST
-        </p>
+        <p>Join the waitlist for our next live cohort.</p>
 
         <ul>
           <li>Stock market foundations</li>
@@ -566,32 +566,13 @@ footer {
         </ul>
 
         <div class="pricebox">
-          <div class="offerlabel promo">
-            BLACK FRIDAY OFFER
-          </div>
-
-          <div class="oldprice promo">$849 USD</div>
-
-          <div class="price" id="livePrice">$700</div>
+          <div class="price">$849</div>
           <div class="currency">USD · Total tuition</div>
-
-          <div class="promo" id="liveDeposit">
-            <p class="small" style="margin-top:12px">
-              Reserve your seat with a $100 USD
-              non-refundable deposit.
-            </p>
-            <p class="small">
-              Remaining balance: $600 USD due December 4.
-            </p>
-            <p class="small accent">
-              Offer expires December 4.
-            </p>
-          </div>
         </div>
 
         <a class="btn primary" id="liveCTA"
-           href="https://investor-preet.mykajabi.com/live-trading-and-investing">
-          View Live Program & Enroll
+           href="https://investor-preet.mykajabi.com/investor-preet-program-waitlist">
+          Join the Next Class Waitlist
         </a>
       </article>
 
@@ -621,23 +602,8 @@ footer {
         </ul>
 
         <div class="pricebox">
-          <div class="offerlabel promo">
-            BLACK FRIDAY — 15% OFF
-          </div>
-
-          <div class="oldprice promo">$399 USD</div>
-
-          <div class="price" id="guidedPrice">$339.15</div>
+          <div class="price">$399</div>
           <div class="currency">USD</div>
-
-          <div class="promo" style="margin-top:12px">
-            Use discount code
-            <span class="code">BLACKFRIDAY</span>
-
-            <p class="small accent" style="margin-top:10px">
-              Offer expires December 4.
-            </p>
-          </div>
         </div>
 
         <a class="btn primary"
@@ -656,53 +622,48 @@ footer {
   <div class="wrap">
     <div class="sectionhead">
       <div class="eyebrow">Find Your Fit</div>
-      <h2>Live vs. Guided Learning</h2>
+      <h2 id="comparison-title">Live vs. Guided Learning</h2>
     </div>
 
-    <div class="comparison">
-      <table>
+    <div class="comparison" role="region" tabindex="0" aria-labelledby="comparison-title">
+      <table aria-labelledby="comparison-title">
         <thead>
           <tr>
-            <th>Features</th>
-            <th>Live Program</th>
-            <th>Guided Learning</th>
+            <th scope="col">Features</th>
+            <th scope="col">Live Program</th>
+            <th scope="col">Guided Learning</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Language</td>
+            <th scope="row">Language</th>
             <td>Punjabi</td>
             <td>Punjabi</td>
           </tr>
           <tr>
-            <td>Format</td>
+            <th scope="row">Format</th>
             <td>Live instruction</td>
             <td>Recorded, self-paced</td>
           </tr>
           <tr>
-            <td>Learning duration</td>
+            <th scope="row">Learning duration</th>
             <td>Seven weeks</td>
             <td>27+ hours of recordings</td>
           </tr>
           <tr>
-            <td>Schedule</td>
+            <th scope="row">Schedule</th>
             <td>Scheduled classes</td>
             <td>Flexible learning</td>
           </tr>
           <tr>
-            <td>Support</td>
+            <th scope="row">Support</th>
             <td>Live instruction and guidance</td>
             <td>90 days of mentoring</td>
           </tr>
           <tr>
-            <td>Regular tuition</td>
+            <th scope="row">Regular tuition</th>
             <td>$849 USD</td>
             <td>$399 USD</td>
-          </tr>
-          <tr class="promo">
-            <td>Black Friday tuition</td>
-            <td>$700 USD</td>
-            <td>$339.15 USD with code</td>
           </tr>
         </tbody>
       </table>
@@ -1054,46 +1015,7 @@ footer {
 </footer>
 
 <script>
-(function () {
-  const now = new Date();
-
-  // Black Friday ends after December 4, Eastern time.
-  const promoEnd = new Date("2026-12-05T00:00:00-05:00");
-
-  const cohortStart = new Date("2026-12-07T21:00:00-05:00");
-
-  const waitlistURL =
-    "https://investor-preet.mykajabi.com/investor-preet-program-waitlist";
-
-  const banner = document.getElementById("announcement");
-
-  document.getElementById("year").textContent =
-    now.getFullYear();
-
-  if (now >= promoEnd) {
-    document.querySelectorAll(".promo").forEach(function(el) {
-      el.hidden = true;
-    });
-
-    document.getElementById("livePrice").textContent = "$849";
-    document.getElementById("guidedPrice").textContent = "$399";
-
-    banner.textContent =
-      "Next Live Class: December 7, 2026";
-  }
-
-  if (now >= cohortStart) {
-    banner.textContent =
-      "Join the Priority Waitlist for Upcoming Programs";
-
-    document.getElementById("cohortDetails").textContent =
-      "Join the waitlist for our next live cohort.";
-
-    const liveCTA = document.getElementById("liveCTA");
-    liveCTA.href = waitlistURL;
-    liveCTA.textContent = "Join the Next Class Waitlist";
-  }
-})();
+  document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
