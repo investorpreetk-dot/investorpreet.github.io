@@ -489,6 +489,10 @@ footer {
 #ask-preet button { cursor: pointer; min-height: 48px; font-family: inherit; }
 #ask-preet [hidden] { display: none; }
 #question-status { margin: 16px 0; color: var(--pink-light); }
+.kajabi-question { min-width: 0; overflow-wrap: anywhere; }
+.kajabi-question iframe { width: 100%; max-width: 100%; border: 0; }
+.other-inquiry { margin-top: 20px; }
+.other-inquiry summary { cursor: pointer; color: var(--pink-light); padding: 12px 0; font-weight: 650; }
 </style>
 </head>
 
@@ -989,46 +993,52 @@ footer {
       <p class="muted">Wondering which program fits your schedule or how mentoring works? Ask in Punjabi or English. I’ll reply by email.</p>
     </div>
     <div class="question-panel">
-      <form id="ask-preet" action="mailto:investorpreetk@gmail.com" method="post" enctype="text/plain">
-        <label>Full name
-          <input name="name" autocomplete="name" maxlength="100" required>
-        </label>
-        <label>Email address
-          <input name="email" type="email" autocomplete="email" maxlength="254" required>
-        </label>
-        <label>What are you interested in?
-          <select name="program" required>
-            <option value="">Choose a topic</option>
-            <option>Seven-week live program</option>
-            <option>Punjabi guided learning</option>
-            <option>Private mentoring</option>
-            <option>IP Stock Screening Toolkit</option>
-            <option>Student support</option>
-            <option>Something else or unsure</option>
-          </select>
-        </label>
-        <label>WhatsApp number (optional)
-          <input type="tel" name="phone" autocomplete="tel" maxlength="30">
-        </label>
-        <label>Trading experience (optional)
-          <select name="experience">
-            <option value="">Select if you like</option>
-            <option>Just getting started</option>
-            <option>Paper trading</option>
-            <option>Trading with real money</option>
-          </select>
-        </label>
-        <label>Your question
-          <textarea name="question" rows="4" maxlength="800" required></textarea>
-        </label>
-        <p class="muted">Choose where to review and send your message.</p>
-        <div class="btnrow">
-          <button class="btn primary" type="submit">Continue to email</button>
-          <button class="btn secondary" type="submit" value="whatsapp" hidden>Continue to WhatsApp</button>
-        </div>
-        <p id="question-status" role="status"></p>
-      </form>
-      <p class="muted">Prefer to submit online? <a href="https://investor-preet.mykajabi.com/live-trading-and-investing#block-1795813759983">Ask through Kajabi</a></p>
+      <p class="muted">Send your question here. Kajabi may email you to confirm your subscription. Check your inbox after submitting.</p>
+      <div class="kajabi-question">
+        <script src="https://investor-preet.mykajabi.com/forms/2149796851/embed.js"></script>
+      </div>
+      <details class="other-inquiry">
+        <summary>Prefer email or WhatsApp?</summary>
+        <form id="ask-preet" action="mailto:investorpreetk@gmail.com" method="post" enctype="text/plain">
+          <label>Full name
+            <input name="name" autocomplete="name" maxlength="100" required>
+          </label>
+          <label>Email address
+            <input name="email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label>What are you interested in?
+            <select name="program" required>
+              <option value="">Choose a topic</option>
+              <option>Seven-week live program</option>
+              <option>Punjabi guided learning</option>
+              <option>Private mentoring</option>
+              <option>IP Stock Screening Toolkit</option>
+              <option>Student support</option>
+              <option>Something else or unsure</option>
+            </select>
+          </label>
+          <label>WhatsApp number (optional)
+            <input type="tel" name="phone" autocomplete="tel" maxlength="30">
+          </label>
+          <label>Trading experience (optional)
+            <select name="experience">
+              <option value="">Select if you like</option>
+              <option>Just getting started</option>
+              <option>Paper trading</option>
+              <option>Trading with real money</option>
+            </select>
+          </label>
+          <label>Your question
+            <textarea name="question" rows="4" maxlength="800" required></textarea>
+          </label>
+          <p class="muted">Choose where to review and send your message.</p>
+          <div class="btnrow">
+            <button class="btn primary" type="submit">Continue to email</button>
+            <button class="btn secondary" type="submit" value="whatsapp" hidden>Continue to WhatsApp</button>
+          </div>
+          <p id="question-status" role="status"></p>
+        </form>
+      </details>
     </div>
     <div class="contact-options">
       <h3>Other ways to reach me</h3>
