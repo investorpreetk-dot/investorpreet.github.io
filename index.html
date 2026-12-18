@@ -499,9 +499,7 @@ footer {
 .policies p,.question-panel p{margin-block:14px}
 .policies details, #contact {scroll-margin-top:110px}
 .policies summary {cursor:pointer;padding:12px 0;font-weight:700}
-#load-kajabi label {display:block;margin:16px 0}
-#load-kajabi button,#remove-form {font:inherit;cursor:pointer}
-#ask-preet input[type=checkbox],#allow-kajabi {display:inline-block;width:22px;height:22px;min-height:22px;vertical-align:middle;margin:0 7px 0 0;accent-color:var(--pink)}
+#ask-preet input[type=checkbox] {display:inline-block;width:22px;height:22px;min-height:22px;vertical-align:middle;margin:0 7px 0 0;accent-color:var(--pink)}
 :focus-visible {outline:3px solid #ffbd54!important;outline-offset:4px!important}
 </style>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -965,16 +963,9 @@ footer {
       <p class="muted">Wondering which program fits your schedule or how mentoring works? Ask in Punjabi or English. I’ll reply by email.</p>
     </div>
     <div class="question-panel">
-      <p>Ask a question by email or load the optional Kajabi form. Please leave out financial and account details.</p>
-      <p><a href="#privacy">Privacy policy</a> · <a href="#cookies">Cookie choices</a></p>
-      <form id="load-kajabi">
-        <label><input type="checkbox" required id="allow-kajabi"> I agree to load Kajabi’s form for this visit. Kajabi may use cookies for form delivery, fraud prevention and activity measurement.</label>
-        <div class="btnrow"><button type="submit" class="btn primary">Load question form</button>
-        <a class="btn secondary" href="mailto:investorpreetk@gmail.com">Email without Kajabi</a></div>
-      </form>
-      <button id="remove-form" type="button" class="btn secondary" hidden>Remove form and reload</button>
-      <p role="status" id="form-status"></p>
-      <div class="kajabi-question"></div>
+      <p>Ask in Punjabi or English. Please leave out financial and account details. The question form opens on Kajabi, which may use cookies.</p>
+      <p><a href="#privacy">Privacy policy</a> · <a href="#cookies">Cookie policy</a></p>
+      <div class="btnrow"><a class="btn primary" href="https://investor-preet.mykajabi.com/live-trading-and-investing#block-1795813759983">Open question form</a><a class="btn secondary" href="mailto:investorpreetk@gmail.com">Email without Kajabi</a></div>
       <details class="other-inquiry">
         <summary>Prepare a detailed email</summary>
         <form id="ask-preet" action="mailto:investorpreetk@gmail.com" method="post" enctype="text/plain">
@@ -1074,15 +1065,18 @@ footer {
   </details>
   <details id="refunds">
     <summary>Refunds, cancellations and renewals</summary>
-    <p>Before paying, check the specific offer for deposit, cancellation, rescheduling, renewal and refund conditions. If any condition is unclear, please email us before purchase. Any non-refundable deposit term applies only where disclosed for your booking and permitted by law.</p>
+    <p><strong>Live classes.</strong> You can request a refund of tuition paid, less the non-refundable US$100 deposit, through the end of the second class you attend. The deposit remains non-refundable even if you cancel before classes start. After that deadline we do not offer discretionary refunds.</p>
+    <p><strong>Recorded course.</strong> You can request a full refund before we make the course available to you. Once access begins, we do not offer discretionary refunds, even if you have not watched a lesson.</p>
+    <p><strong>Swing Elite.</strong> You can request a refund of your first payment during the first seven days of your first paid access. A free trial does not count toward those seven days. We do not offer discretionary refunds on renewals or after that window. Cancellation stops future renewals.</p>
+    <p>These policies apply to new purchases. Your rights under applicable law, including any mandatory withdrawal, cancellation or refund rights, always take priority.</p>
     <p>To request a cancellation, withdrawal or refund, email <a href="mailto:investorpreetk@gmail.com">investorpreetk@gmail.com</a> with your purchase email, program, order date and the action you want. A clear statement that you wish to withdraw is sufficient where the law provides a withdrawal right. Please report duplicate charges, missing access or cancelled classes promptly. Never send a full card number.</p>
     <p>For a recurring membership, check your next billing date and cancel through your account’s billing options or contact us before renewal. Keep the cancellation confirmation. If you also want a refund for a previous payment, say so in your message. We assess requests under the terms at purchase and applicable law. Statutory cancellation, withdrawal and refund rights take priority.</p>
   </details>
   <details id="cookies">
-    <summary>Cookie policy and preferences</summary>
-    <p>Investorpreet.com does not load a separate advertising pixel or analytics service in its homepage code. GitHub Pages processes connection data to deliver and protect the site. The optional Kajabi question form stays off until you choose to load it. Kajabi may use cookies or similar technologies for form operation, fraud prevention and activity measurement. Your choice on this page lasts until you unload it or remove the form.</p>
-    <p>Choose direct email to ask a question without loading the embed. Removing the form stops its use on this page. Clear previously stored data through your browser’s site settings. Following links to Kajabi, WhatsApp, social networks or Trustpilot opens their services, where separate cookies and controls may apply. Blocking required cookies can affect sign-in and payment.</p>
-    <p><a href="#contact">Manage the optional form</a></p>
+    <summary>Cookie policy</summary>
+    <p>Investorpreet.com does not load a separate advertising pixel or analytics service in its homepage code. GitHub Pages processes connection data to deliver and protect the site. This page does not embed Kajabi or store a cookie preference. If you open the question form, a program or a checkout on Kajabi, that service may use cookies for form delivery, sign-in, payment, fraud prevention and activity measurement.</p>
+    <p>Use direct email to ask a question without visiting Kajabi. Clear previously stored data through your browser’s site settings. Following links to Kajabi, WhatsApp, social networks or Trustpilot opens their services, where separate cookies and controls may apply. Blocking required cookies can affect sign-in and payment.</p>
+    <p><a href="#contact">Choose a contact method</a></p>
   </details>
   <details id="accessibility">
     <summary>Accessibility and alternate formats</summary>
@@ -1141,51 +1135,6 @@ footer {
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
-  const loadForm = document.getElementById("load-kajabi");
-  const host = document.querySelector(".kajabi-question");
-  const statusText = document.getElementById("form-status");
-  const removeForm = document.getElementById("remove-form");
-  const consent = document.getElementById("allow-kajabi");
-  function labelFields() {
-    const fields = host.querySelectorAll('input[type=email], textarea');
-    for (const field of fields) {
-      if (field.labels.length) continue;
-      const label = document.createElement("label");
-      const email = field.type === "email";
-      field.id = email ? "inquiry-email" : "inquiry-question";
-      if (email) field.autocomplete = "email";
-      label.htmlFor = field.id;
-      label.textContent = email ? "Email address (required)" : "Your question (required)";
-      field.before(label);
-    }
-    if (fields.length === 2) statusText.textContent = "The question form is ready.";
-  }
-  const watchForm = new MutationObserver(labelFields);
-  loadForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-    if (!consent.checked || host.querySelector("script")) return;
-    statusText.textContent = "Loading the question form…";
-    watchForm.observe(host, { childList: true, subtree: true });
-    const embed = document.createElement("script");
-    embed.src = "https://investor-preet.mykajabi.com/forms/2149796851/embed.js";
-    embed.onerror = function() {
-      statusText.textContent = "The form could not load. Please email Preet or use the other contact options.";
-    };
-    loadForm.hidden = true;
-    removeForm.hidden = false;
-    removeForm.focus();
-    host.append(embed);
-  });
-  removeForm.addEventListener("click", function() {
-    watchForm.disconnect();
-    host.replaceChildren();
-    consent.checked = false;
-    loadForm.hidden = false;
-    removeForm.hidden = true;
-    statusText.textContent = "Form removed.";
-    consent.focus();
-    window.location.reload();
-  });
   function revealPolicy() {
     const panel = document.getElementById(location.hash.slice(1));
     if (panel && panel.matches(".policies details")) {
